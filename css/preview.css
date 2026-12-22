@@ -1,0 +1,19 @@
+#exit { color:#ffda96; font-size:14px; padding:10px 4px }
+aside { position:fixed; bottom:max(8px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
+  display:flex; align-items:center; background:#101118ee; padding:5px; border-radius:16px; gap:4px; max-width:98vw }
+aside select { min-width:0; max-width:34vw; padding:0 2px }
+#play { white-space:nowrap; color:#ffda96; font-size:14px }
+@media (orientation:landscape) {
+  body[data-background="zodiac"] { padding-bottom:66px }
+  [data-background="zodiac"] main.preview { width:min(54vw,calc(80dvh - 104px),660px) }
+  aside { left:calc(50% - min(23vw,29dvh)) }
+}
+@media (orientation:landscape) and (max-width:720px) {
+  aside { left:50% }
+}
+@media (orientation:landscape) {
+  [data-background="zodiac"] main.preview header {
+    position:relative; left:50%; transform:translateX(-50%); width:max-content; margin-left:0;
+  }
+  #exit { white-space:nowrap }
+}

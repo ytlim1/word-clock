@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Word Clock</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/clock.css?v=zodiac2">
+<link rel="stylesheet" href="css/preview.css?v=zodiac2"><main class="preview">
+  <header><nav aria-label="Language">
+    <button lang="en" aria-label="English">EN</button> ·
+    <button lang="zh-Hant" aria-label="繁體中文">繁</button> ·
+    <button lang="zh-Hans" aria-label="简体中文">简</button>
+  </nav>
+    <a href="./index.html" id="exit">Exit preview</a><select hidden id="background" aria-label="Background">
+      <option value="moonlake">Moonlit</option>
+      <option value="plain">Charcoal</option>
+      <option value="auto">Automatic</option>
+    </select>
+  </header>
+  <div id="face" role="img">
+    <i></i><i></i><i></i><i></i>
+    <div id="letters"></div>
+  </div>
+  <footer></footer>
+</main><aside><select id="animal"></select><select id="scene"></select><button id="play"></button></aside>
+<script src="js/languages.js?v=zodiac2"></script>
+<script src="js/zodiac.js?v=zodiac2"></script>
+<script src="js/preview.js?v=zodiac2"></script><script src="js/clock.js?v=zodiac2"></script>
+</html>

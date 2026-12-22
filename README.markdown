@@ -13,3 +13,7 @@ Open index.html locally or serve the repository root as a static site. Open test
 Choose Automatic / 自動 / 自动. Moonlit remains the default. The two fixed choices never rotate. Automatic uses Moonlit except on the first 15 civil dates of Chinese New Year. It follows the device's local date and hour, including after wake or a time-zone change. Four scenes repeat every four hours from midnight (plum dusk, moonlight, golden dawn, lantern night). Day 16 restores Moonlit. Only the current image is referenced. The browser manages caching, so repeated downloads are possible. Missing images leave the dark background visible.
 
 The first-day table covers 2024–2047 from the [Hong Kong Observatory](https://www.hko.gov.hk/en/gts/time/conversion.htm). Extend js/zodiac.js and tests/zodiac.test.js before 2048. No remote calendar calls. Run node tests/zodiac.test.js for the date, hour and file size checks. The browser tests simulate the first and last days of the 2027 festival, focus and page restoration. Check physical iPhone layout and resume separately.
+
+## Temporary zodiac preview
+
+Open preview.html. Choose any animal and scene, or press Play to cycle its four scenes every five seconds. The clock stays on real time. Changing a selection or hiding the page pauses playback. Exit preview returns to the normal clock. Preview selections are never saved. Run tests/preview.html over local HTTP to exercise the controls.

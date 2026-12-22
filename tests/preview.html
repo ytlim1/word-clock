@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8">
+<pre>RUNNING</pre><iframe src="../preview.html"></iframe>
+<script>
+const frame=document.querySelector('iframe');
+frame.onload=()=>{
+ const w=frame.contentWindow, d=w.document;
+ const result=document.querySelector('pre');
+ const check=(ok,msg)=>{if(!ok){result.textContent='FAIL '+msg;throw Error(msg)}};
+ const a=d.querySelector('#animal'),s=d.querySelector('#scene'),p=d.querySelector('#play');
+ const prefs=()=>JSON.stringify([localStorage.wordClockLanguage,localStorage.wordClockBackground]);
+ const before=prefs();
+ const scenes=new Set();
+ for(const b of d.querySelectorAll('nav button')){
+   b.click();
+   for(const animal of a.options)for(const scene of s.options){
+     a.value=animal.value;s.value=scene.value;s.dispatchEvent(new Event('change'));
+     const id=animal.value+'-'+scene.value;
+     check(d.body.dataset.scene===id,id);
+     scenes.add(id);
+   }
+ }
+ check(scenes.size===48&&prefs()===before,'preferences');
+ let tick;
+ w.setInterval=(fn,ms)=>{check(ms===5000,'speed');tick=fn;return 1};
+ w.clearInterval=()=>tick=null;
+ p.click();
+ for(const n of [1,2,3,4,1]){tick();check(s.value===String(n),'cycle')}
+ p.click();check(!tick,'pause');
+ p.click();a.dispatchEvent(new Event('change'));check(!tick,'manual stop');
+ result.textContent='PASS 48 scenes x 3 languages, preferences, cycle and pause';
+};
+</script>

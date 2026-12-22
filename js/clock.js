@@ -3,6 +3,7 @@ function reading(now, lang) {
   const h = now.getHours(), m = now.getMinutes();
   const block = Math.floor(m / 5);
   const digital = [h,m].map(n => String(n).padStart(2,'0')).join(':');
+  const preview = window.zodiacPreview;
   const dots = m % 5;
   if (lang === 'en') {
     const ref = (h + Number(block > 6)) % 24;
@@ -19,7 +20,8 @@ function reading(now, lang) {
 }
 
 function startClock() {
-  const buttons = [...document.querySelectorAll('button')];
+  const buttons = [...document.querySelectorAll('nav button')];
+  const preview = window.zodiacPreview;
   const dots = document.querySelectorAll('i');
   const face = document.querySelector('#face');
   const letters = document.querySelector('#letters');
@@ -38,7 +40,7 @@ function startClock() {
   const stylesheet = document.querySelector('link[rel=stylesheet]').href;
   function paintBackground(now) {
     const mode = background.value;
-    const scene = mode === 'auto' ? zodiacScene(now) : null;
+    const scene = preview ? preview.scene() : mode === 'auto' ? zodiacScene(now) : null;
     const surface = scene ? 'zodiac' : mode === 'auto' ? 'moonlake' : mode;
     if (document.body.dataset.background !== surface) document.body.dataset.background = surface;
     if (document.body.dataset.scene === (scene || '')) return;
@@ -50,7 +52,7 @@ function startClock() {
   background.oninput = background.onchange = () => {
     chosen = background.value;
     paintBackground(new Date());
-    try { localStorage.setItem(backgroundKey,background.value); } catch {}
+    try { if (!preview) localStorage.setItem(backgroundKey,background.value); } catch {}
   };
   let lang, timer;
   function refresh() {
@@ -71,6 +73,7 @@ function startClock() {
     document.querySelector('nav').setAttribute('aria-label',['Language','語言','语言'][index]);
     background.setAttribute('aria-label',['Background','背景','背景'][index]);
     for (const option of background.options) option.textContent = labels[option.value][index];
+    if (preview) preview.translate(index);
     buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
     const rows = index ? grids[index-1] : grid;
     letters.replaceChildren(...[...rows.join('')].map((ch,i)=>{
@@ -83,8 +86,9 @@ function startClock() {
   }
   buttons.forEach((button,i)=>button.onclick=()=>{
     select(i);
-    try { localStorage.setItem(key,lang); } catch {}
+    try { if (!preview) localStorage.setItem(key,lang); } catch {}
   });
+  if (preview) preview.onScene = () => paintBackground(new Date());
   let saved;
   try { saved = localStorage.getItem(key); } catch {}
   select(Math.max(0,buttons.findIndex(b=>b.lang===saved)));

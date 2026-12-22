@@ -35,7 +35,7 @@ function startClock() {
   try { initial = localStorage.getItem(backgroundKey); } catch {}
   background.value = Object.keys(labels).includes(initial) ? initial : 'moonlake';
   document.body.dataset.background = background.value;
-  background.onchange = () => {
+  background.oninput = background.onchange = () => {
     document.body.dataset.background = background.value;
     try { localStorage.setItem(backgroundKey,background.value); } catch {}
   };
@@ -76,6 +76,9 @@ function startClock() {
   select(Math.max(0,buttons.findIndex(b=>b.lang===saved)));
   document.addEventListener('visibilitychange',()=>{ if (!document.hidden) refresh(); });
   window.addEventListener('focus',refresh);
-  window.addEventListener('pageshow',refresh);
+  window.addEventListener('pageshow',()=>{
+    background.value = document.body.dataset.background;
+    refresh();
+  });
 }
 startClock();

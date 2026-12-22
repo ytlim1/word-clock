@@ -6,9 +6,9 @@ const buttons=[...document.querySelectorAll('button')];
 const language=()=>document.documentElement.lang;
 check(language()==='en','invalid storage');
 const picker=document.querySelector('#background');
-function choose(value){
+function choose(value,event='change'){
  picker.value=value;
- picker.dispatchEvent(new Event('change'));
+ picker.dispatchEvent(new Event(event));
  check(document.body.dataset.background===value,'background');
  check((getComputedStyle(document.body).backgroundImage==='none')===(value==='plain'),'image');
 }
@@ -20,8 +20,11 @@ for(const [i,b] of buttons.entries()){
  t=0; b.click();
  check(saved===b.lang&&language()===b.lang,'switch');
  check(picker.getAttribute('aria-label')===(i?'背景':'Background'),'localized picker');
- choose('moonlake');
+ choose('moonlake','input');
  choose('plain');
+ picker.value='moonlake';
+ window.dispatchEvent(new Event('pageshow'));
+ check(picker.value==='plain','restored selector');
  check(theme==='plain'&&saved===b.lang,'independent preferences');
  const box=document.querySelector('#face').getBoundingClientRect();
  check(box.width===box.height&&box.width>0,'square');

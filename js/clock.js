@@ -25,6 +25,20 @@ function startClock() {
   const letters = document.querySelector('#letters');
   const footer = document.querySelector('footer');
   const key = 'wordClockLanguage';
+  const background = document.querySelector('#background');
+  const backgroundKey = 'wordClockBackground';
+  const labels = {
+    moonlake: ['Moonlit','月夜山水','月夜山水'],
+    plain: ['Charcoal','炭灰色','炭灰色']
+  };
+  let initial;
+  try { initial = localStorage.getItem(backgroundKey); } catch {}
+  background.value = Object.keys(labels).includes(initial) ? initial : 'moonlake';
+  document.body.dataset.background = background.value;
+  background.onchange = () => {
+    document.body.dataset.background = background.value;
+    try { localStorage.setItem(backgroundKey,background.value); } catch {}
+  };
   let lang, timer;
   function refresh() {
     clearTimeout(timer);
@@ -41,6 +55,8 @@ function startClock() {
     document.documentElement.lang = lang;
     document.title = ['Word Clock','文字時鐘','文字时钟'][index];
     document.querySelector('nav').setAttribute('aria-label',['Language','語言','语言'][index]);
+    background.setAttribute('aria-label',['Background','背景','背景'][index]);
+    for (const option of background.options) option.textContent = labels[option.value][index];
     buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
     const rows = index ? grids[index-1] : grid;
     letters.replaceChildren(...[...rows.join('')].map((ch,i)=>{

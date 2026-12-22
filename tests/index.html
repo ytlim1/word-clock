@@ -1,10 +1,15 @@
 <!doctype html><meta charset="utf-8">
 <link rel="stylesheet" href="../css/clock.css">
-<main><nav><button lang="en">EN</button><button lang="zh-Hant">繁</button><button lang="zh-Hans">简</button></nav>
+<main><header><nav><button lang="en">EN</button><button lang="zh-Hant">繁</button><button lang="zh-Hans">简</button></nav>
+    <select id="background" aria-label="Background">
+      <option value="moonlake">Moonlit</option>
+      <option value="plain">Charcoal</option>
+    </select>
+  </header>
 <div id="face"><i></i><i></i><i></i><i></i><div id="letters"></div></div><footer></footer></main>
 <pre id="result">RUNNING</pre>
 <script>
-let t=0, saved='invalid', blocked=false, seq=0;
+let t=0, saved='invalid', theme='invalid', blocked=false, seq=0;
 const pending=new Map();
 window.setTimeout=(fn,delay)=>{pending.set(++seq,{fn,delay});return seq};
 window.clearTimeout=id=>pending.delete(id);
@@ -16,7 +21,7 @@ window.Date=class {
 };
 Object.defineProperty(window,'localStorage',{get(){
  if(blocked) throw Error('denied');
- return {getItem:()=>saved,setItem:(k,v)=>saved=v}
+ return {getItem:k=>k==='wordClockBackground'?theme:saved,setItem:(k,v)=>{if(k==='wordClockBackground')theme=v;else saved=v}}
 }});
 window.onerror=msg=>document.querySelector('pre').textContent='FAIL '+msg;
 </script>

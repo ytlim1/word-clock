@@ -2,7 +2,7 @@
 body { margin:0; min-height:100vh; min-height:100dvh; display:grid; place-items:center;
   background:#161719; color:#fff5de; font-family:system-ui,sans-serif }
 main { width:min(88vw,78vh,660px); width:min(88vw,78dvh,660px); container-type:inline-size; text-align:center }
-nav { color:#726c60; margin-bottom:2cqw }
+nav { color:#726c60 }
 button { background:none; border:0; font:500 15px system-ui; color:#aaa8a3; min-width:44px; min-height:44px; cursor:pointer }
 button:hover,button[aria-pressed=true] { color:#ebca8d }
 #face { position:relative; aspect-ratio:1; background:#262729; border-radius:3%; box-shadow:0 14px 36px #0004,inset 0 1px #ffffff10 }
@@ -19,17 +19,22 @@ i.on { background:#fff5de; box-shadow:0 0 2cqw #ffdf9f88 }
 footer { color:#d7b77e; margin:4cqw 0; font-size:6cqw; line-height:1.1; letter-spacing:.08em }
 footer:lang(en) { color:#fff5de; font-variant-numeric:tabular-nums }
 
-/* Stage 4A landscape pilot. The solid body colour remains the fallback. */
-body {
+header { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:0 2cqw; margin-bottom:2cqw }
+nav { white-space:nowrap }
+select { color:#edd5a7; font:16px system-ui; background:#141a22dd; border:1px solid #edd5a74d;
+  border-radius:12px; padding:0 6px; height:44px; cursor:pointer }
+body[data-background="moonlake"] {
   background-image:url("../assets/moonlake.webp");
+}
+body {
   background-size:cover;
   background-position:50% 24%;
 }
-#face {
+[data-background="moonlake"] #face {
   background:rgba(14,23,35,.72);
   box-shadow:0 14px 42px #0004,inset 0 0 0 1px #ecd8a329;
 }
-#letters { color:#66717e }
+[data-background="moonlake"] #letters { color:#66717e }
 nav,footer { text-shadow:0 1px 5px #000,0 0 12px #000 }
 button { color:#d0d6dd; text-shadow:inherit }
 button[aria-pressed=true] { color:#ffda96 }
@@ -37,8 +42,11 @@ button[aria-pressed=true] { color:#ffda96 }
   body { background-position:87% 24% }
 }
 @media (orientation:portrait) {
-  body { background-position:86% 24% }
+  body { background-position:83% 24% }
 }
 @media (max-height:550px) {
   main { width:min(88vw,70dvh) }
+}
+@media (max-height:430px) and (orientation:landscape) {
+  header { width:100vw; margin-left:calc(50% - 50vw); flex-wrap:nowrap }
 }

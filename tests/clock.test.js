@@ -5,12 +5,24 @@ const check=(ok,msg)=>{if(!ok){window.onerror=null;document.querySelector('pre')
 const buttons=[...document.querySelectorAll('button')];
 const language=()=>document.documentElement.lang;
 check(language()==='en','invalid storage');
+const picker=document.querySelector('#background');
+function choose(value){
+ picker.value=value;
+ picker.dispatchEvent(new Event('change'));
+ check(document.body.dataset.background===value,'background');
+ check((getComputedStyle(document.body).backgroundImage==='none')===(value==='plain'),'image');
+}
+check(picker.value==='moonlake','invalid background fallback');
 const names='TWELVE ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN ELEVEN'.split(' ');
 const phrases=['','FIVEPAST','TENPAST','AQUARTERPAST','TWENTYPAST','TWENTYFIVEPAST','HALFPAST','TWENTYFIVETO','TWENTYTO','AQUARTERTO','TENTO','FIVETO'];
 const masks=['0000','1000','1100','1110','1111'];
 for(const [i,b] of buttons.entries()){
  t=0; b.click();
  check(saved===b.lang&&language()===b.lang,'switch');
+ check(picker.getAttribute('aria-label')===(i?'背景':'Background'),'localized picker');
+ choose('moonlake');
+ choose('plain');
+ check(theme==='plain'&&saved===b.lang,'independent preferences');
  const box=document.querySelector('#face').getBoundingClientRect();
  check(box.width===box.height&&box.width>0,'square');
  const corners=[...document.querySelectorAll('i')].map(el=>{
@@ -50,9 +62,12 @@ document.dispatchEvent(new Event('visibilitychange'));
 check(document.querySelector('footer').textContent==='申时','visibility');
 startClock();
 check(language()==='zh-Hans','restore');
+check(picker.value==='plain','background restore');
 blocked=true;
 startClock();
 check(language()==='en','denied');
+choose('plain');
+choose('moonlake');
 buttons[1].click();
 check(language()==='zh-Hant','denied switch');
 document.querySelector('pre').textContent='PASS 4320 readings and UI checks';

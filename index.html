@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="dark">
 <title>Word Clock</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="css/clock.css?v=landscape1">
+<link rel="stylesheet" href="css/clock.css?v=about1">
 <main>
   <header><nav aria-label="Language">
     <button lang="en" aria-label="English">EN</button> ·
@@ -20,6 +20,11 @@
       <option value="moonlake">Moonlit</option>
       <option value="plain">Charcoal</option>
     </select>
+    <button id="info" aria-haspopup="dialog" aria-controls="about" aria-label="About Word Clock">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
   </header>
   <div id="face" role="img">
     <i></i><i></i><i></i><i></i>
@@ -27,7 +32,17 @@
   </div>
   <footer></footer>
 </main>
+<dialog id="about" aria-labelledby="app-name">
+  <h1 id="app-name"></h1>
+  <p id="version"></p>
+  <p id="credit"></p>
+  <p>© 2026 Why Tee Lim</p>
+  <a href="https://github.com/ytlim1/word-clock" target="_blank" rel="noopener noreferrer"></a>
+  <a href="https://github.com/ytlim1/word-clock/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"></a>
+  <form method="dialog"><button autofocus></button></form>
+</dialog>
 <script src="js/languages.js?v=landscape1"></script>
 <script src="js/zodiac.js?v=landscape1"></script>
 <script src="js/clock.js?v=landscape1"></script>
+<script src="js/about.js?v=about1"></script>
 </html>

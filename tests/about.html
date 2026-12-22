@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><pre>RUNNING</pre>
+<iframe width="390" height="844" src="../index.html"></iframe>
+<script>
+const frame=document.querySelector('iframe');
+frame.onload=()=>{
+ const doc=frame.contentDocument;
+ const dialog=doc.querySelector('#about'), info=doc.querySelector('#info');
+ const check=(ok,msg)=>{if(!ok)document.querySelector('pre').textContent='FAIL '+msg};
+ const saved=localStorage.getItem('wordClockLanguage');
+ try {
+  for(const width of [320,390,844]){
+   frame.width=width;
+   frame.height=width===844?390:740;
+   for(const button of doc.querySelectorAll('nav button')){
+    button.click();
+    const x=info.getBoundingClientRect();
+    check(x.right<=width&&x.left>=0,'bounds');
+    info.click();
+    check(dialog.open&&dialog.textContent.includes('v1.0.0')&&dialog.querySelector('h1').textContent===doc.title,'version');
+    check(dialog.querySelector('button').textContent===({en:'Close','zh-Hant':'關閉','zh-Hans':'关闭'})[button.lang],'language');
+    dialog.querySelector('button').click();
+    check(!dialog.open,'close');
+   }
+  }
+ } finally {
+   if(saved===null)localStorage.removeItem('wordClockLanguage');
+   else localStorage.setItem('wordClockLanguage',saved);
+ }
+ if(document.querySelector('pre').textContent==='RUNNING')document.querySelector('pre').textContent='PASS About';
+};
+</script>

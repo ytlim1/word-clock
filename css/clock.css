@@ -84,3 +84,17 @@ body[data-background="zodiac"] {
   }
   [data-background="zodiac"] main { width:min(60vw,70dvh,660px) }
 }
+
+#info { display:grid; place-items:center; color:#ffda96 }
+body[data-background] main:not(.preview) header {
+  width:max-content; max-width:99vw; position:relative; left:50%; transform:translateX(-50%);
+  margin-inline:0; padding-inline:4px; gap:0;
+}
+#about { width:min(90vw,340px); padding:24px; color:#fff5de; background:#171d25;
+  text-align:center; border:1px solid #edd5a752; border-radius:20px; box-shadow:0 16px 60px #0009 }
+#about::backdrop { background:#060b13ab }
+#about h1 { font-size:24px; margin:0 }
+#about p { margin:6px 0; font-size:15px }
+#about #version { color:#ffda96; margin-bottom:20px }
+#about a { display:inline-flex; align-items:center; min-height:44px; padding:0 6px; font-size:14px; color:#edd5a7 }
+#about button { width:100%; background:#efd29b; color:#15191d; border-radius:12px; margin-top:10px }

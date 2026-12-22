@@ -17,3 +17,5 @@ The first-day table covers 2024–2047 from the [Hong Kong Observatory](https://
 ## Temporary zodiac preview
 
 Open preview.html. Choose any animal and scene, or press Play to cycle its four scenes every five seconds. The clock stays on real time. Changing a selection or hiding the page pauses playback. Exit preview returns to the normal clock. Preview selections are never saved. Run tests/preview.html over local HTTP to exercise the controls.
+
+Select the information button beside the background menu for the version, developer and GitHub links. This preview identifies v1.0.0 as its base. Run tests/about.html over local HTTP to check the panel in all three languages.

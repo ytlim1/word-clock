@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="../css/clock.css">
+<main><nav><button lang="en">EN</button><button lang="zh-Hant">繁</button><button lang="zh-Hans">简</button></nav>
+<div id="face"><i></i><i></i><i></i><i></i><div id="letters"></div></div><footer></footer></main>
+<pre id="result">RUNNING</pre>
+<script>
+let t=0, saved='invalid', blocked=false, seq=0;
+const pending=new Map();
+window.setTimeout=(fn,delay)=>{pending.set(++seq,{fn,delay});return seq};
+window.clearTimeout=id=>pending.delete(id);
+window.Date=class {
+ getHours(){return Math.trunc(t/60)}
+ getMinutes(){return t%60}
+ getSeconds(){return 58}
+ getMilliseconds(){return 725}
+};
+Object.defineProperty(window,'localStorage',{get(){
+ if(blocked) throw Error('denied');
+ return {getItem:()=>saved,setItem:(k,v)=>saved=v}
+}});
+window.onerror=msg=>document.querySelector('pre').textContent='FAIL '+msg;
+</script>
+<script src="../js/languages.js"></script>
+<script src="../js/clock.js"></script>
+<script src="clock.test.js"></script>

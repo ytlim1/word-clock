@@ -12,7 +12,7 @@ function choose(value,event='change'){
  check(document.body.dataset.background===value,'background');
  check((getComputedStyle(document.body).backgroundImage==='none')===(value==='plain'),'image');
 }
-check(picker.value==='moonlake','invalid background fallback');
+check(picker.value==='auto','invalid background fallback');
 const names='TWELVE ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN ELEVEN'.split(' ');
 const phrases=['','FIVEPAST','TENPAST','AQUARTERPAST','TWENTYPAST','TWENTYFIVEPAST','HALFPAST','TWENTYFIVETO','TWENTYTO','AQUARTERTO','TENTO','FIVETO'];
 const masks=['0000','1000','1100','1110','1111'];
@@ -20,6 +20,7 @@ for(const [i,b] of buttons.entries()){
  t=0; b.click();
  check(saved===b.lang&&language()===b.lang,'switch');
  check(picker.getAttribute('aria-label')===(i?'背景':'Background'),'localized picker');
+ for(const fixed of ['dawn','daylight','sunset']) choose(fixed);
  choose('moonlake','input');
  choose('plain');
  picker.value='moonlake';
@@ -72,6 +73,14 @@ festivalDay=21;
 t=0;
 window.dispatchEvent(new Event('focus'));
 check(picker.value==='auto'&&document.body.dataset.background==='moonlake','day 16');
+const byHour='moonlake moonlake moonlake moonlake moonlake dawn dawn dawn daylight daylight daylight daylight daylight daylight daylight daylight daylight sunset sunset moonlake moonlake moonlake moonlake moonlake'.split(' ');
+for(t=0;t<1440;t++){
+ const expected=byHour[Math.floor(t/60)];
+ [...pending.values()][0].fn();
+ check(document.body.dataset.background===expected,'automatic hour');
+ check(getComputedStyle(document.body).backgroundImage.includes(expected+'.webp'),'automatic image');
+}
+t=0;
 festivalDay=6;
 choose('plain');
 window.dispatchEvent(new Event('focus'));

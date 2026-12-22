@@ -23,6 +23,9 @@ header { display:flex; justify-content:center; align-items:center; flex-wrap:wra
 nav { white-space:nowrap }
 select { color:#edd5a7; font:16px system-ui; background:#141a22dd; border:1px solid #edd5a74d;
   border-radius:12px; padding:0 6px; height:44px; cursor:pointer }
+body[data-background="dawn"] { background-image:url("../assets/dawn.webp") }
+body[data-background="daylight"] { background-image:url("../assets/daylight.webp") }
+body[data-background="sunset"] { background-image:url("../assets/sunset.webp") }
 body[data-background="moonlake"] {
   background-image:url("../assets/moonlake.webp");
 }
@@ -49,6 +52,13 @@ button[aria-pressed=true] { color:#ffda96 }
 }
 @media (max-height:430px) and (orientation:landscape) {
   header { width:100vw; margin-left:calc(50% - 50vw); flex-wrap:nowrap }
+}
+
+body:is([data-background="dawn"],[data-background="daylight"],[data-background="sunset"]) #face {
+  background:rgba(14,23,35,.83);
+}
+body:is([data-background="dawn"],[data-background="daylight"],[data-background="sunset"]) :is(header,footer) {
+  background:#101118dd; border-radius:14px; width:fit-content; padding:0 10px; margin-inline:auto;
 }
 
 /* Portrait artwork stays anchored at the feet. Wide screens keep the full animal. */

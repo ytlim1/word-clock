@@ -19,6 +19,13 @@ function reading(now, lang) {
   return {cells,dots,digital,bottom};
 }
 
+function landscape(hour) {
+  if (hour < 5 || hour >= 19) return 'moonlake';
+  if (hour < 8) return 'dawn';
+  if (hour < 17) return 'daylight';
+  return 'sunset';
+}
+
 function startClock() {
   const buttons = [...document.querySelectorAll('nav button')];
   const preview = window.zodiacPreview;
@@ -30,18 +37,21 @@ function startClock() {
   const background = document.querySelector('#background');
   const backgroundKey = 'wordClockBackground';
   const labels = {
+    dawn: ['Dawn','黎明','黎明'],
+    daylight: ['Daylight','白晝','白昼'],
+    sunset: ['Sunset','日落','日落'],
     moonlake: ['Moonlit','月夜山水','月夜山水'],
     auto: ['Automatic','自動','自动'],
     plain: ['Charcoal','炭灰色','炭灰色']
   };
   let initial;
   try { initial = localStorage.getItem(backgroundKey); } catch {}
-  background.value = Object.keys(labels).includes(initial) ? initial : 'moonlake';
+  background.value = Object.keys(labels).includes(initial) ? initial : 'auto';
   const stylesheet = document.querySelector('link[rel=stylesheet]').href;
   function paintBackground(now) {
     const mode = background.value;
     const scene = preview ? preview.scene() : mode === 'auto' ? zodiacScene(now) : null;
-    const surface = scene ? 'zodiac' : mode === 'auto' ? 'moonlake' : mode;
+    const surface = scene ? 'zodiac' : mode === 'auto' ? landscape(now.getHours()) : mode;
     if (document.body.dataset.background !== surface) document.body.dataset.background = surface;
     if (document.body.dataset.scene === (scene || '')) return;
     document.body.dataset.scene = scene || '';

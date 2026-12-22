@@ -4,13 +4,13 @@
 
 Choose EN, 繁 or 简. The clock follows local device time. Each illuminated corner adds one minute to the phrase, clockwise from the top left. English shows the exact 24-hour time below the face. Chinese shows the current two-hour period (時辰 or 时辰).
 
-Choose Moonlit (default) or Charcoal beside the language controls. The page stores language and background separately in localStorage when available. The clock uses no external libraries or analytics.
+Choose Automatic (default), Dawn, Daylight, Sunset, Moonlit or Charcoal beside the language controls. The page stores language and background separately in localStorage when available. The clock uses no external libraries or analytics.
 
 Open index.html locally or serve the repository root as a static site. Open tests/index.html in a browser to check all 4,320 minute readings with a simulated clock. Run node tests/matrix.js for the Chinese character checks.
 
 ## Automatic backgrounds
 
-Choose Automatic / 自動 / 自动. Moonlit remains the default. The two fixed choices never rotate. Automatic uses Moonlit except on the first 15 civil dates of Chinese New Year. It follows the device's local date and hour, including after wake or a time-zone change. Four scenes repeat every four hours from midnight (plum dusk, moonlight, golden dawn, lantern night). Day 16 restores Moonlit. Only the current image is referenced. The browser manages caching, so repeated downloads are possible. Missing images leave the dark background visible.
+Choose Automatic / 自動 / 自动. Saved selections take priority. Fixed choices never rotate. Automatic follows local time. Dawn starts at 05:00, Daylight at 08:00, Sunset at 17:00 and Moonlit at 19:00. The first 15 days of Chinese New Year override this schedule. It follows the device's local date and hour, including after wake or a time-zone change. Four scenes repeat every four hours from midnight (plum dusk, moonlight, golden dawn, lantern night). Day 16 restores the time-of-day schedule. Only the current image is referenced. The browser manages caching, so repeated downloads are possible. Missing images leave the dark background visible.
 
 The first-day table covers 2024–2047 from the [Hong Kong Observatory](https://www.hko.gov.hk/en/gts/time/conversion.htm). Extend js/zodiac.js and tests/zodiac.test.js before 2048. No remote calendar calls. Run node tests/zodiac.test.js for the date, hour and file size checks. The browser tests simulate the first and last days of the 2027 festival, focus and page restoration. Check physical iPhone layout and resume separately.
 

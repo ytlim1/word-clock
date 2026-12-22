@@ -1,10 +1,13 @@
 <!doctype html><meta charset="utf-8">
-<link rel="stylesheet" href="../css/clock.css?v=zodiac2">
+<link rel="stylesheet" href="../css/clock.css?v=landscape1">
 <main><header><nav><button lang="en">EN</button><button lang="zh-Hant">繁</button><button lang="zh-Hans">简</button></nav>
     <select id="background" aria-label="Background">
+      <option value="auto">Automatic</option>
+      <option value="dawn">Dawn</option>
+      <option value="daylight">Daylight</option>
+      <option value="sunset">Sunset</option>
       <option value="moonlake">Moonlit</option>
       <option value="plain">Charcoal</option>
-      <option value="auto">Automatic</option>
     </select>
   </header>
 <div id="face"><i></i><i></i><i></i><i></i><div id="letters"></div></div><footer></footer></main>
@@ -28,7 +31,7 @@ Object.defineProperty(window,'localStorage',{get(){
 }});
 window.onerror=msg=>document.querySelector('pre').textContent='FAIL '+msg;
 </script>
-<script src="../js/languages.js?v=zodiac2"></script>
-<script src="../js/zodiac.js?v=zodiac2"></script>
-<script src="../js/clock.js?v=zodiac2"></script>
-<script src="clock.test.js?v=zodiac2"></script>
+<script src="../js/languages.js?v=landscape1"></script>
+<script src="../js/zodiac.js?v=landscape1"></script>
+<script src="../js/clock.js?v=landscape1"></script>
+<script src="clock.test.js?v=landscape1"></script>

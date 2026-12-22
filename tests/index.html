@@ -1,9 +1,10 @@
 <!doctype html><meta charset="utf-8">
-<link rel="stylesheet" href="../css/clock.css?v=4b2">
+<link rel="stylesheet" href="../css/clock.css?v=zodiac1">
 <main><header><nav><button lang="en">EN</button><button lang="zh-Hant">繁</button><button lang="zh-Hans">简</button></nav>
     <select id="background" aria-label="Background">
       <option value="moonlake">Moonlit</option>
       <option value="plain">Charcoal</option>
+      <option value="auto">Automatic</option>
     </select>
   </header>
 <div id="face"><i></i><i></i><i></i><i></i><div id="letters"></div></div><footer></footer></main>
@@ -13,7 +14,9 @@ let t=0, saved='invalid', theme='invalid', blocked=false, seq=0;
 const pending=new Map();
 window.setTimeout=(fn,delay)=>{pending.set(++seq,{fn,delay});return seq};
 window.clearTimeout=id=>pending.delete(id);
-window.Date=class {
+let festivalDay=6;
+window.Date=class extends Date {
+ constructor(){super(2027,1,festivalDay)}
  getHours(){return Math.trunc(t/60)}
  getMinutes(){return t%60}
  getSeconds(){return 58}
@@ -25,6 +28,7 @@ Object.defineProperty(window,'localStorage',{get(){
 }});
 window.onerror=msg=>document.querySelector('pre').textContent='FAIL '+msg;
 </script>
-<script src="../js/languages.js?v=4b2"></script>
-<script src="../js/clock.js?v=4b2"></script>
-<script src="clock.test.js?v=4b2"></script>
+<script src="../js/languages.js?v=zodiac1"></script>
+<script src="../js/zodiac.js?v=zodiac1"></script>
+<script src="../js/clock.js?v=zodiac1"></script>
+<script src="clock.test.js?v=zodiac1"></script>

@@ -29,20 +29,34 @@ function startClock() {
   const backgroundKey = 'wordClockBackground';
   const labels = {
     moonlake: ['Moonlit','月夜山水','月夜山水'],
+    auto: ['Automatic','自動','自动'],
     plain: ['Charcoal','炭灰色','炭灰色']
   };
   let initial;
   try { initial = localStorage.getItem(backgroundKey); } catch {}
   background.value = Object.keys(labels).includes(initial) ? initial : 'moonlake';
-  document.body.dataset.background = background.value;
+  const stylesheet = document.querySelector('link[rel=stylesheet]').href;
+  function paintBackground(now) {
+    const mode = background.value;
+    const scene = mode === 'auto' ? zodiacScene(now) : null;
+    const surface = scene ? 'zodiac' : mode === 'auto' ? 'moonlake' : mode;
+    if (document.body.dataset.background !== surface) document.body.dataset.background = surface;
+    if (document.body.dataset.scene === (scene || '')) return;
+    document.body.dataset.scene = scene || '';
+    if (scene) document.body.style.setProperty('--scene','url("' + new URL('../assets/zodiac/'+scene+'.webp', stylesheet).href + '")');
+    else document.body.style.removeProperty('--scene');
+  }
+  let chosen = background.value;
   background.oninput = background.onchange = () => {
-    document.body.dataset.background = background.value;
+    chosen = background.value;
+    paintBackground(new Date());
     try { localStorage.setItem(backgroundKey,background.value); } catch {}
   };
   let lang, timer;
   function refresh() {
     clearTimeout(timer);
     const now = new Date();
+    paintBackground(now);
     const view = reading(now,lang);
     [...letters.children].forEach((el,i)=>el.classList.toggle('on',view.cells.includes(i)));
     dots.forEach((el,i)=>el.classList.toggle('on',i<view.dots));
@@ -77,7 +91,7 @@ function startClock() {
   document.addEventListener('visibilitychange',()=>{ if (!document.hidden) refresh(); });
   window.addEventListener('focus',refresh);
   window.addEventListener('pageshow',()=>{
-    background.value = document.body.dataset.background;
+    background.value = chosen;
     refresh();
   });
 }

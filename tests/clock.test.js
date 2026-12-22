@@ -58,6 +58,22 @@ for(const [i,b] of buttons.entries()){
  }
 }
 t=0;
+picker.value='auto';
+picker.dispatchEvent(new Event('change'));
+check(theme==='auto'&&document.body.dataset.scene==='goat-1','festival start');
+t=60;
+window.dispatchEvent(new Event('focus'));
+check(document.body.dataset.scene==='goat-2','hour');
+t=1439;
+festivalDay=20;
+window.dispatchEvent(new Event('pageshow'));
+check(picker.value==='auto'&&document.body.dataset.scene==='goat-4','day 15');
+festivalDay=21;
+t=0;
+window.dispatchEvent(new Event('focus'));
+check(picker.value==='auto'&&document.body.dataset.background==='moonlake','day 16');
+festivalDay=6;
+choose('plain');
 window.dispatchEvent(new Event('focus'));
 check(document.querySelector('footer').textContent==='子时','focus');
 t=990;

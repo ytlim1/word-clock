@@ -18,3 +18,27 @@ i:nth-child(3),i:nth-child(4) { top:auto; bottom:5% }
 i.on { background:#fff5de; box-shadow:0 0 2cqw #ffdf9f88 }
 footer { color:#d7b77e; margin:4cqw 0; font-size:6cqw; line-height:1.1; letter-spacing:.08em }
 footer:lang(en) { color:#fff5de; font-variant-numeric:tabular-nums }
+
+/* Stage 4A landscape pilot. The solid body colour remains the fallback. */
+body {
+  background-image:url("../assets/moonlake.webp");
+  background-size:cover;
+  background-position:50% 24%;
+}
+#face {
+  background:rgba(14,23,35,.72);
+  box-shadow:0 14px 42px #0004,inset 0 0 0 1px #ecd8a329;
+}
+#letters { color:#66717e }
+nav,footer { text-shadow:0 1px 5px #000,0 0 12px #000 }
+button { color:#d0d6dd; text-shadow:inherit }
+button[aria-pressed=true] { color:#ffda96 }
+@media (max-aspect-ratio: 4/3) {
+  body { background-position:87% 24% }
+}
+@media (orientation:portrait) {
+  body { background-position:86% 24% }
+}
+@media (max-height:550px) {
+  main { width:min(88vw,70dvh) }
+}

@@ -16,7 +16,7 @@ frame.onload=()=>{
     const x=info.getBoundingClientRect();
     check(x.right<=width&&x.left>=0,'bounds');
     info.click();
-    check(dialog.open&&dialog.querySelector('#version').textContent.endsWith(' 1.1.0')&&dialog.querySelectorAll('a')[1].href==='https://github.com/ytlim1/word-clock/releases/tag/v1.1.0'&&dialog.querySelector('h1').textContent===doc.title,'version');
+    check(dialog.open&&dialog.querySelector('#version').textContent.endsWith(' 1.2.0')&&dialog.querySelectorAll('a')[1].href==='https://github.com/ytlim1/word-clock/releases/tag/v1.2.0'&&dialog.querySelector('h1').textContent===doc.title,'version');
     check(dialog.querySelector('button').textContent===({en:'Close','zh-Hant':'關閉','zh-Hans':'关闭'})[button.lang],'language');
     dialog.querySelector('button').click();
     check(!dialog.open,'close');

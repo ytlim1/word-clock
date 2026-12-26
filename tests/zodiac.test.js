@@ -8,9 +8,9 @@ let count=0;
 for(const [i,start] of starts.entries()){
  const y=2024+i;
  const animal=cycle[(y-2020)%12];
- for(let d=-1;d<=15;d++) for(let h=0;h<24;h++){
-   const date=new Date(y,start<200?0:1,start%100+d,h,59);
-   const expected=d<0||d>14?null:animal+'-'+'123412341234123412341234'[h];
+ for(let d=-1;d<=15;d++) for(let t=0;t<1440;t++) for(const sec of [0,59]){
+   const date=new Date(y,start<200?0:1,start%100+d,Math.floor(t/60),t%60,sec);
+   const expected=d<0||d>14?null:animal+'-'+(t%4+1);
    assert.equal(scene(date),expected,String(date));
    count++;
  }
@@ -25,4 +25,16 @@ for(const animal of cycle){
  }
  assert(bytes<800000);
 }
-console.log('PASS',count,'hourly checks, unsupported years and asset budgets');
+console.log('PASS',count,'minute-boundary checks, unsupported years and asset budgets');
+
+const clockSource=fs.readFileSync(__dirname+'/../js/clock.js','utf8');
+const selectLandscape=require('vm').runInNewContext(clockSource.replace(/startClock\(\);\s*$/,'')+';landscape');
+const names=['dawn','daylight','sunset','moonlake'];
+let normal=0;
+for(let t=0;t<1440;t++)for(const sec of [0,59]){
+ const date=new Date(2026,11,26,Math.floor(t/60),t%60,sec);
+ assert.equal(selectLandscape(date),names[t%4]);
+ normal++;
+}
+for(const name of names)assert(fs.statSync(__dirname+'/../assets/'+name+'.webp').size>0);
+console.log('PASS',normal,'normal minute-boundary checks and four landscape files');

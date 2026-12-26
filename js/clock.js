@@ -19,11 +19,9 @@ function reading(now, lang) {
   return {cells,dots,digital,bottom};
 }
 
-function landscape(hour) {
-  if (hour < 5 || hour >= 19) return 'moonlake';
-  if (hour < 8) return 'dawn';
-  if (hour < 17) return 'daylight';
-  return 'sunset';
+function landscape(now) {
+  const minute = now.getHours() * 60 + now.getMinutes();
+  return ['dawn','daylight','sunset','moonlake'][minute % 4];
 }
 
 function startClock() {
@@ -52,7 +50,7 @@ function startClock() {
   function paintBackground(now) {
     const mode = background.value;
     const scene = preview ? preview.scene() : mode === 'auto' ? zodiacScene(now) : null;
-    const surface = scene ? 'zodiac' : mode === 'auto' ? landscape(now.getHours()) : mode;
+    const surface = scene ? 'zodiac' : mode === 'auto' ? landscape(now) : mode;
     if (document.body.dataset.background !== surface) document.body.dataset.background = surface;
     if (document.body.dataset.scene === (scene || '')) return;
     document.body.dataset.scene = scene || '';

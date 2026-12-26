@@ -15,5 +15,6 @@ function zodiacScene(now) {
   // Compare civil dates without letting timezone offsets or DST change day lengths.
   const elapsed = Date.UTC(year,now.getMonth(),now.getDate()) - Date.UTC(year,month-1,day);
   if (elapsed < 0 || elapsed >= 15*86400000) return null;
-  return animals[index % 12] + '-' + (now.getHours()%4 + 1);
+  const minute = now.getHours() * 60 + now.getMinutes();
+  return animals[index % 12] + '-' + (minute % 4 + 1);
 }

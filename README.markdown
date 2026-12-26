@@ -14,8 +14,8 @@ Choose Automatic / 自動 / 自动. Saved selections take priority. Fixed choice
 
 The first-day table covers 2024–2047 from the [Hong Kong Observatory](https://www.hko.gov.hk/en/gts/time/conversion.htm). Extend js/zodiac.js and tests/zodiac.test.js before 2048. No remote calendar calls. Run node tests/zodiac.test.js for the date, hour and file size checks. The browser tests simulate the first and last days of the 2027 festival, focus and page restoration. Check physical iPhone layout and resume separately.
 
-## Temporary zodiac preview
+## Background preview
 
-Open preview.html. Choose any animal and scene, or press Play to cycle its four scenes every five seconds. The clock stays on real time. Changing a selection or hiding the page pauses playback. Exit preview returns to the normal clock. Preview selections are never saved. Run tests/preview.html over local HTTP to exercise the controls.
+Open preview.html. Choose Normal or Zodiac using the floating preview controls. In Normal mode, select a background from the clock’s regular menu or press Play to cycle the four landscapes every five seconds. In Zodiac mode, choose any animal and scene or play its four scenes. The clock face, header and footer use the same responsive layout as the released clock for each background. Hide controls for an unobstructed comparison; they do not affect clock size or position. The clock stays on real time. Changing a selection or hiding the page pauses playback. Exit preview returns to the normal clock. Preview selections are never saved. Run tests/preview.html over local HTTP to exercise the controls.
 
 Select the information button beside the background menu for the version, developer and GitHub links. The current release is v1.1.0. Run tests/about.html over local HTTP to check the panel in all three languages.

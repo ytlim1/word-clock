@@ -47,6 +47,7 @@ function startClock() {
   let initial;
   try { initial = localStorage.getItem(backgroundKey); } catch {}
   background.value = Object.keys(labels).includes(initial) ? initial : 'auto';
+  if (preview) preview.initializeBackground(background.value);
   const stylesheet = document.querySelector('link[rel=stylesheet]').href;
   function paintBackground(now) {
     const mode = background.value;
@@ -61,6 +62,7 @@ function startClock() {
   let chosen = background.value;
   background.oninput = background.onchange = () => {
     chosen = background.value;
+    if (preview) preview.backgroundChanged();
     paintBackground(new Date());
     try { if (!preview) localStorage.setItem(backgroundKey,background.value); } catch {}
   };
@@ -105,7 +107,7 @@ function startClock() {
   document.addEventListener('visibilitychange',()=>{ if (!document.hidden) refresh(); });
   window.addEventListener('focus',refresh);
   window.addEventListener('pageshow',()=>{
-    background.value = chosen;
+    if (!preview) background.value = chosen;
     refresh();
   });
 }

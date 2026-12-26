@@ -4,9 +4,9 @@
   const dialog = document.querySelector('#about');
   const links = dialog.querySelectorAll('a');
   const labels = {
-    en: ['About Word Clock','Version 1.1.0','Developed by Why Tee Lim','GitHub repository','Release notes','Close'],
-    'zh-Hant': ['關於文字時鐘','版本 1.1.0','開發者：Why Tee Lim','GitHub 程式碼庫','版本說明','關閉'],
-    'zh-Hans': ['关于文字时钟','版本 1.1.0','开发者：Why Tee Lim','GitHub 代码库','版本说明','关闭']
+    en: ['About Word Clock','Version 1.2.0','Developed by Why Tee Lim','GitHub repository','Release notes','Close'],
+    'zh-Hant': ['關於文字時鐘','版本 1.2.0','開發者：Why Tee Lim','GitHub 程式碼庫','版本說明','關閉'],
+    'zh-Hans': ['关于文字时钟','版本 1.2.0','开发者：Why Tee Lim','GitHub 代码库','版本说明','关闭']
   };
   function translate() {
     const [name,version,credit,repo,notes,close] = labels[document.documentElement.lang];

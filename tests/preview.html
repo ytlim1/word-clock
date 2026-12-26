@@ -7,6 +7,7 @@ frame.onload=()=>{
  const result=document.querySelector('pre');
  const check=(ok,msg)=>{if(!ok){result.textContent='FAIL '+msg;throw Error(msg)}};
  const a=d.querySelector('#animal'),s=d.querySelector('#scene'),p=d.querySelector('#play');
+ const mode=d.querySelector('#mode'),bg=d.querySelector('#background'),toggle=d.querySelector('#toggle-controls');
  const prefs=()=>JSON.stringify([localStorage.wordClockLanguage,localStorage.wordClockBackground]);
  const before=prefs();
  const scenes=new Set();
@@ -27,6 +28,20 @@ frame.onload=()=>{
  for(const n of [1,2,3,4,1]){tick();check(s.value===String(n),'cycle')}
  p.click();check(!tick,'pause');
  p.click();a.dispatchEvent(new Event('change'));check(!tick,'manual stop');
- result.textContent='PASS 48 scenes x 3 languages, preferences, cycle and pause';
+ mode.value='normal';mode.dispatchEvent(new Event('change'));
+ check(a.hidden&&s.hidden,'normal controls');
+ for(const value of ['dawn','daylight','sunset','moonlake','plain']){
+   bg.value=value;bg.dispatchEvent(new Event('change'));
+   check(d.body.dataset.background===value&&!d.body.dataset.scene,'normal '+value);
+ }
+ p.click();for(const value of ['dawn','daylight','sunset','moonlake','dawn']){tick();check(d.body.dataset.background===value,'normal play '+value)}
+ mode.value='zodiac';mode.dispatchEvent(new Event('change'));
+ check(!tick&&!a.hidden&&!s.hidden&&bg.value==='auto'&&d.body.dataset.background==='zodiac','zodiac restore');
+ bg.value='daylight';bg.dispatchEvent(new Event('change'));
+ check(mode.value==='normal'&&d.body.dataset.background==='daylight','top menu selects normal');
+ toggle.click();check(d.querySelector('#preview-controls').hidden,'hide controls');
+ toggle.click();check(!d.querySelector('#preview-controls').hidden,'show controls');
+ check(prefs()===before,'final preferences');
+ result.textContent='PASS 48 scenes x 3 languages, normal backgrounds, both cycles, pause, controls and preferences';
 };
 </script>

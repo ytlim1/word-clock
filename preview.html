@@ -5,14 +5,15 @@
 <meta name="color-scheme" content="dark">
 <title>Word Clock</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="css/clock.css?v=landscape1">
-<link rel="stylesheet" href="css/preview.css?v=landscape1"><main class="preview">
+<link rel="stylesheet" href="css/clock.css?v=1.1.0">
+<link rel="stylesheet" href="css/preview.css?v=preview2">
+<main>
   <header><nav aria-label="Language">
     <button lang="en" aria-label="English">EN</button> ·
     <button lang="zh-Hant" aria-label="繁體中文">繁</button> ·
     <button lang="zh-Hans" aria-label="简体中文">简</button>
   </nav>
-    <a href="./index.html" id="exit">Exit preview</a><select hidden id="background" aria-label="Background">
+    <select id="background" aria-label="Background">
       <option value="auto">Automatic</option>
       <option value="dawn">Dawn</option>
       <option value="daylight">Daylight</option>
@@ -20,14 +21,43 @@
       <option value="moonlake">Moonlit</option>
       <option value="plain">Charcoal</option>
     </select>
+    <button id="info" aria-haspopup="dialog" aria-controls="about" aria-label="About Word Clock">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
   </header>
   <div id="face" role="img">
     <i></i><i></i><i></i><i></i>
     <div id="letters"></div>
   </div>
   <footer></footer>
-</main><aside><select id="animal"></select><select id="scene"></select><button id="play"></button></aside>
+</main>
+<aside aria-label="Preview controls">
+  <button id="toggle-controls" aria-expanded="true" aria-controls="preview-controls">Hide controls</button>
+  <div id="preview-controls">
+    <select id="mode" aria-label="Preview mode">
+      <option value="normal">Normal</option>
+      <option value="zodiac" selected>Zodiac</option>
+    </select>
+    <select id="animal"></select>
+    <select id="scene"></select>
+    <button id="play"></button>
+    <a href="./index.html" id="exit">Exit preview</a>
+  </div>
+</aside>
+<dialog id="about" aria-labelledby="app-name">
+  <h1 id="app-name"></h1>
+  <p id="version"></p>
+  <p id="credit"></p>
+  <p>© 2026 Why Tee Lim</p>
+  <a href="https://github.com/ytlim1/word-clock" target="_blank" rel="noopener noreferrer"></a>
+  <a href="https://github.com/ytlim1/word-clock/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer"></a>
+  <form method="dialog"><button autofocus></button></form>
+</dialog>
 <script src="js/languages.js?v=landscape1"></script>
 <script src="js/zodiac.js?v=landscape1"></script>
-<script src="js/preview.js?v=landscape1"></script><script src="js/clock.js?v=landscape1"></script>
+<script src="js/preview.js?v=preview2"></script>
+<script src="js/clock.js?v=preview2"></script>
+<script src="js/about.js?v=1.1.0"></script>
 </html>

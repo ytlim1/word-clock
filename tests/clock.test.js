@@ -61,14 +61,13 @@ for(const [i,b] of buttons.entries()){
 t=0;
 picker.value='auto';
 picker.dispatchEvent(new Event('change'));
-check(theme==='auto'&&document.body.dataset.scene==='goat-1','festival start');
-for(t=1;t<=4;t++){
+const currentArt=()=>document.body.dataset.scene||document.body.dataset.background;
+check(theme==='auto'&&currentArt()==='dawn','festival start');
+const festive=['dawn','goat-1','daylight','goat-2','sunset','goat-3','moonlake','goat-4'];
+for(t=1;t<=60;t++){
  window.dispatchEvent(new Event('focus'));
- check(document.body.dataset.scene==='goat-'+(t%4+1),'festival minute');
+ check(currentArt()===festive[t%8],'festival minute');
 }
-t=60;
-window.dispatchEvent(new Event('focus'));
-check(document.body.dataset.scene==='goat-1','hour boundary');
 t=1439;
 festivalDay=20;
 window.dispatchEvent(new Event('pageshow'));
@@ -77,11 +76,12 @@ festivalDay=21;
 t=0;
 window.dispatchEvent(new Event('focus'));
 check(picker.value==='auto'&&document.body.dataset.background==='dawn','day 16');
-const byMinute=['dawn','daylight','sunset','moonlake'];
+const byMinute=['dawn','daylight','goat-1','sunset','moonlake','goat-2',
+ 'dawn','daylight','goat-3','sunset','moonlake','goat-4'];
 for(t=0;t<1440;t++){
- const expected=byMinute[t%4];
+ const expected=byMinute[t%byMinute.length];
  [...pending.values()][0].fn();
- check(document.body.dataset.background===expected,'automatic minute');
+ check(currentArt()===expected,'automatic minute');
  check(getComputedStyle(document.body).backgroundImage.includes(expected+'.webp'),'automatic image');
 }
 t=0;

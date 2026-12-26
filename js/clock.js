@@ -19,11 +19,6 @@ function reading(now, lang) {
   return {cells,dots,digital,bottom};
 }
 
-function landscape(now) {
-  const minute = now.getHours() * 60 + now.getMinutes();
-  return ['dawn','daylight','sunset','moonlake'][minute % 4];
-}
-
 function startClock() {
   const buttons = [...document.querySelectorAll('nav button')];
   const preview = window.zodiacPreview;
@@ -49,8 +44,14 @@ function startClock() {
   const stylesheet = document.querySelector('link[rel=stylesheet]').href;
   function paintBackground(now) {
     const mode = background.value;
-    const scene = preview ? preview.scene() : mode === 'auto' ? zodiacScene(now) : null;
-    const surface = scene ? 'zodiac' : mode === 'auto' ? landscape(now) : mode;
+    let surface = mode, scene;
+    if (preview) {
+      scene = preview.scene();
+      if (scene) surface = 'zodiac';
+      else if (mode === 'auto') surface = landscapes[now.getMinutes() % 4];
+    } else if (mode === 'auto') {
+      ({surface,scene} = automaticBackground(now));
+    }
     if (document.body.dataset.background !== surface) document.body.dataset.background = surface;
     if (document.body.dataset.scene === (scene || '')) return;
     document.body.dataset.scene = scene || '';

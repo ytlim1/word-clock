@@ -7,14 +7,23 @@ const newYearDates = [
 ];
 const animals = 'dragon snake horse goat monkey rooster dog pig rat ox tiger rabbit'.split(' ');
 
-function zodiacScene(now) {
-  const year = now.getFullYear();
-  const index = year - 2024;
-  if (!newYearDates[index]) return null;
-  const [month,day] = newYearDates[index].split('-').map(Number);
-  // Compare civil dates without letting timezone offsets or DST change day lengths.
-  const elapsed = Date.UTC(year,now.getMonth(),now.getDate()) - Date.UTC(year,month-1,day);
-  if (elapsed < 0 || elapsed >= 15*86400000) return null;
+const landscapes = ['dawn','daylight','sunset','moonlake'];
+
+function automaticBackground(now) {
   const minute = now.getHours() * 60 + now.getMinutes();
-  return animals[index % 12] + '-' + (minute % 4 + 1);
+  const index = now.getFullYear() - 2024;
+  if (!newYearDates[index]) return {surface: landscapes[minute % 4]};
+
+  const [month,day] = newYearDates[index].split('-').map(Number);
+  const offset = Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()) -
+    Date.UTC(now.getFullYear(),month-1,day);
+  const festival = offset >= 0 && offset < 15 * 86400000;
+  // Every group ends with one zodiac scene. Advance landscapes independently.
+  const length = festival ? 2 : 3;
+  const group = Math.floor(minute / length);
+  if (minute % length === length - 1) {
+    const animal = animals[(index + (offset < 0 ? 11 : 12)) % 12];
+    return {surface:'zodiac', scene:animal + '-' + (group % 4 + 1)};
+  }
+  return {surface: landscapes[(minute - group) % 4]};
 }
